@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8fdc5af1c8c9680fd22ef65e9e91ffdd26fd845b7b87027cf0ce44a56b6f90d5",
-      "source": {
-        "revision": "2a5ec37072b092b041aeb0278ef3de9c05b4482c",
-        "path": "README.md",
-        "sha256": "94f62fa251e6ab4b1b5b346f85c71e9af4f03d5e3adefbb795cfd3e14095cd61",
-        "authors": [
-          "Paul Erdős",
-          "Fritz Herzog",
-          "George Piranian"
-        ],
-        "locator": "§4, Problem 4, printed p. 135, first question. Equation (1) on p. 125 and the opening of §4 give the polynomial and area conventions.",
-        "prior_credit": "Tony Feng et al. report and check Aletheia’s capacity-zero counterexample. Subhajit Ghosh and Koushik Ramachandran give counterexamples at each positive capacity below one."
-      },
       "reading": {
         "en": {
           "statement": "For any two closed infinite sets $F,G\\subseteq\\mathbb{C}$, does $d_\\infty(F)=d_\\infty(G)$ imply $\\mu(F)=\\mu(G)$?",
@@ -37,7 +23,45 @@
           "title": "超限直径能否决定多项式单位次水平集面积的下确界？",
           "value": "把超限直径决定面积下确界的含义固定为全称命题，使反例可以直接核验原问的否定答案。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "次数一、重根、直径零及无界集均可进入量词。严格阈值排除模长等于一。n=0、1 的有限阶定义不影响极限。无界 F 有 d∞=∞ 和 μ=0，后者由相距任意远的二根给出面积趋零的上界。",
+        "correspondence": {
+          "conclusion": "在这些前提下，两个跨全部正次数的面积下确界相等。用同直径但不同面积下确界的紧集给出第一问的完整否证。",
+          "correspondence": "对每个出现的超限直径，μ 由该值决定当且仅当 μ 在对应的集合族上取同一值。英文第 5 行与中文第 40 行采用这一表达，Lean 第 54–57 行实现其全称蕴含。两语的公式使用相同 TeX。",
+          "definitions": "原刊第 125 页式（1）给出正次数首一根乘积并定义 E(f) 的严格阈值。第 4 节给出二维面积约定。冻结稿展开费克特点距积、扩展上确界及单调尾列极限，对应 Lean 中的 diameterAt 与 transfiniteDiameter。μ 对应非空根列表上的 volume 下确界。",
+          "hypotheses": "Lean 对 F、G 两个复数集各要求闭且无限，再要求扩展非负的超限直径相等。重根及所有正次数均可用。",
+          "reviewer": "site-review-oXIlLZhveq1Kony1GDXQKanQCXODUCLj8Fst3T9X5nc",
+          "scope": "范围是印刷第 135 页第 4 题的第一问，涵盖任意闭无限复数集。原刊接下来另问超限直径至少为一时 μ 是否恒为零。两篇见证文献用于支持第一问的否定和对应署名。",
+          "source_statement": "Erdős、Herzog 和 Piranian，《Metric properties of polynomials》，印刷第 135 页第 4 节第 4 题第一问。原文先令 μ(F) 为闭无限 F 中全根的式（1）多项式的 |E(f)| 下确界，再问 Is μ(F) determined by the transfinite diameter of F?"
+        },
+        "dependencies": "原刊印刷第 125、135 页及第 4 节。arXiv:2601.22401v3 第 3.2 节与 arXiv:2604.03036v3 第 1、2 节提供紧集容量等价和反例证据。Lean 直接导入 Mathlib，冻结文件头记载 FormalConjectures/ErdosProblems/1040.lean 的改编来源。Lean 核对范围为冻结文本及数学含义。",
+        "domains": "根和变量位于 ℂ，根组为非空有限列表，费克特配置为 Fin n → ℂ。直径、上确界、极限及面积下确界使用扩展非负实数。",
+        "evidence": {
+          "audit_sha256": "91dbf2d3ffa7b4a2d1fb7212a9630b2a31daa81a8828be76ba007f8e101c64c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3fbb2c0824067a91098c8ba766129dc5239570eae08d6a07d34c0cc932c164d0"
+        },
+        "nonvacuity": "每个允许集有一次首一多项式。两组后续见证分别实现同直径零和任给 0<t<1，同时用统一正下界与二次多项式上界产生严格不同的面积下确界。",
+        "preparer": "site-publication-2a5ec37072b092b041aeb0278ef3de9c05b4482c",
+        "reviewer": "site-review-oXIlLZhveq1Kony1GDXQKanQCXODUCLj8Fst3T9X5nc",
+        "source_sha256": "94f62fa251e6ab4b1b5b346f85c71e9af4f03d5e3adefbb795cfd3e14095cd61",
+        "target_digest": "8fdc5af1c8c9680fd22ef65e9e91ffdd26fd845b7b87027cf0ce44a56b6f90d5"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Fritz Herzog",
+          "George Piranian"
+        ],
+        "locator": "§4, Problem 4, printed p. 135, first question. Equation (1) on p. 125 and the opening of §4 give the polynomial and area conventions.",
+        "path": "README.md",
+        "prior_credit": "Tony Feng et al. report and check Aletheia’s capacity-zero counterexample. Subhajit Ghosh and Koushik Ramachandran give counterexamples at each positive capacity below one.",
+        "revision": "2a5ec37072b092b041aeb0278ef3de9c05b4482c",
+        "sha256": "94f62fa251e6ab4b1b5b346f85c71e9af4f03d5e3adefbb795cfd3e14095cd61"
+      },
+      "state": "ready",
+      "target_digest": "8fdc5af1c8c9680fd22ef65e9e91ffdd26fd845b7b87027cf0ce44a56b6f90d5"
     }
   }
 }
