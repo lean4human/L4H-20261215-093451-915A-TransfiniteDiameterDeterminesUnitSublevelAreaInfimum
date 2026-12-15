@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "闭圆盘、闭区间并、带有全部极限点的可数无限点集、闭无界集都在量词范围内。有限集与缺失极限点的非闭集排除。",
+      "clause": "closed-infinite-complex-sets",
+      "conclusion": "该量词把第 4 题第一问写成对所有合格点集的比较，随后两条分别对应等直径的前提与等面积下确界的结论。",
+      "definitions": "闭性对应 IsClosed，无限性对应 Set.Infinite。中文题面第 40 行与英文第 5 行一致。",
+      "dependencies": "原刊印刷第 125、135 页及第 4 节起始段。Lean 使用 Mathlib 的 Set ℂ、IsClosed、Set.Infinite。",
+      "hypotheses": "F 与 G 各自满足闭且无限。原刊第 135 页第 4 题明写 closed infinite point set。第 125 页式（1）与第 4 节确定复平面语境。",
+      "nonvacuity": "闭单位圆盘与实轴在复平面中给出有界及无界两种闭无限集。取 F=G 时，两边的直径前提成立。",
+      "quantifiers": "∀ F G : Set ℂ 遍历有序的两组复平面点集。原刊对单个任意 F 提问，检验由直径决定时须比较同直径的任意一对。",
+      "scope_and_credit": "闭无限条件及原问归 Erdős、Herzog、Piranian。两篇后续文献以紧集作否证见证，紧性是见证的性质。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一次和有重根的多项式都允许。辅助函数的空列表乘积为一，面积下确界的非空根列表约束使其不会成为一个允许取值。",
+      "clause": "positive-degree-monic-root-products",
+      "conclusion": "稿件的 p_a(z) 与公式（1）及 Lean 的 rootProduct 给出相同的允许多项式族。",
+      "definitions": "rootProduct 把每个根 r 映到 z−r，再取列表乘积。列表记录位置与重复次数，因而给出首一多项式并保留重数。",
+      "dependencies": "原刊第 125 页式（1）、第 4 节讨论全部零点重合的例子及第 135 页第 4 题。Lean 依靠 List.map、List.prod 及第 50 行的列表子类型。",
+      "hypotheses": "原刊印刷第 125 页式（1）的根乘积与第 135 页要求全部零点在 F。公式中允许同一个根出现在多个因子。Lean 第 50 行同时限定非空和每个根属于 F。",
+      "nonvacuity": "任何闭无限 F 都有一点 a。根列表 [a] 和 [a,a] 分别给出一次 z−a 和二次 (z−a)²。",
+      "quantifiers": "对所有正整数 m 和每个 F 中的 m 元根组取首一根乘积。对照第 50 行的非空列表约束，任意允许列表按长度给出一个这样的根组，反向也成立。",
+      "scope_and_credit": "公式（1）的首一约定源于 1958 年原刊。冻结 Lean 文件头把定义改编归于 Formal Conjectures 作者。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模长等于一的点排除。允许的多项式连续，严格次水平集是开集，因而可测。任取一个根的一次多项式给出面积 π，所以 0≤μ(F)≤π。",
+      "clause": "strict-unit-sublevel-area-infimum",
+      "conclusion": "Lean 的 polynomialSublevelInfimum 等于稿件及原问的 μ。Ghosh–Ramachandran 第 1 节式（1）在紧集上给出按次数分组的同一下确界。",
+      "definitions": "集合条件 ‖rootProduct roots.1 z‖ < 1 是严格单位次水平集。复平面上的 volume 是平面勒贝格测度，⨅ 在扩展非负实数中取面积下确界。",
+      "dependencies": "原刊第 125 页及第 4 节第 4 题。补充文献 arXiv:2604.03036v3 第 1 节式（1）。Lean 使用 EHP1040.rootProduct、复数范数、MeasureTheory.volume 与 ENNReal 下确界。",
+      "hypotheses": "根组遵循式（1）的首一要求，根全在 F。原刊第 125 页将 E(f) 定为 |f(z)|<1，第 4 节按二维面积计，第 135 页第 4 题对 |E(f)| 取下确界。",
+      "nonvacuity": "无限性保证非空根列表存在。对 [a]，次水平集是以 a 为中心的开单位圆盘。",
+      "quantifiers": "Lean 对全部非空且元素属于 F 的根列表取下确界。将列表按正长度分组，先固定次数取下确界再对次数取下确界，与对所有列表一次取下确界相同。",
+      "scope_and_credit": "原刊规定严格阈值及二维面积。Ghosh 与 Ramachandran 的记号补充了跨次数下确界的对照。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时是点距的上确界。有重复坐标时乘积为零。n=0、1 的内部值不影响最终 atTop。",
+      "clause": "finite-fekete-diameter",
+      "conclusion": "diameterAt 在 n≥2 时就是稿件的 d_n(F)。与后续极限条款一起，它实现原刊使用的超限直径。",
+      "definitions": "indexPairs 筛取 i<j 的无序点对各一次，dist 给出复数差的绝对值。ENNReal.rpow 的指数为 n.choose 2 的实数倒数，与公式的几何平均一致。",
+      "dependencies": "原刊印刷第 135 页定理 6 及第 4 题。arXiv:2604.03036v3 第 3 节开头以点距乘积上确界说明紧集的费克特配置。Lean 使用 Fin、Finset、Nat.choose、dist、ENNReal.rpow 及扩展非负实数的上确界。",
+      "hypotheses": "F 来自第 4 题的闭无限点集。原刊用超限直径作比较量，印刷第 135 页定理 6 紧接第 4 题之前指向文献 [4] 第 2、3 节。稿件展开其标准费克特定义。",
+      "nonvacuity": "无限集可取 n 个互异点，因而各阶有非零乘积的配置。固定 n−1 个互异点并将末点送向无穷即得到无界集每阶的上确界为无穷。",
+      "quantifiers": "对 n≥2 的任意 F 中 n 元有序配置取上确界。Fin n → ℂ 枚举有序坐标，第二个 ⨆ 的证明索引强制每个坐标属于 F。",
+      "scope_and_credit": "使用原刊所问的超限直径。显式有限阶公式属于标准定义，Lean 定义的改编署名见冻结文件头。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限阶直径可以趋于零，无界集每个 n≥2 的 dₙ 均为 ∞，因此 d∞=∞。有限的低阶初值不影响极限。",
+      "clause": "extended-transfinite-diameter-limit",
+      "conclusion": "transfiniteDiameter 与冻结稿 d∞ 一致。在紧集上，arXiv:2604.03036v3 第 1 节确认 d∞ 等于对数容量。",
+      "definitions": "对 n+1 个坐标依次删一个，每对点恰在 n−1 个 n 元子配置中出现。将各子配置的点距乘积相乘并取根，得到 dₙ₊₁≤dₙ。若 dₙ=∞，该步不等式直接成立。单调尾列在 ENNReal 中的 limsup、极限与尾列下确界一致。",
+      "dependencies": "原刊印刷第 135 页。由删点计数得到尾列单调性。Lean 使用 diameterAt、Filter.limsup、atTop 和 ENNReal。紧集容量等价见 arXiv:2604.03036v3 第 1 节。",
+      "hypotheses": "原刊第 135 页只要求闭且无限。稿件的扩展值约定 给无界点集的上确界与极限保留定义，Lean 的返回类型为 ENNReal。",
+      "nonvacuity": "可数无限紧集 {0}∪{1/n:n≥1} 的 d∞=0。半径 t>0 的闭圆盘的 d∞=t。全复平面的 d∞=∞。",
+      "quantifiers": "对自然数阶 n 在 atTop 取 limsup，等价于取从 n=2 开始的尾列极限。对每个允许的 F 单独计算。",
+      "scope_and_credit": "原刊首问以超限直径为不变量。两篇后续文献使用紧集容量与超限直径的等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等式允许共同值为零、介于零与一、一、大于一或 ∞。原刊另问的阈值 ≥1 属于紧随其后的第二问。",
+      "clause": "equal-transfinite-diameter-hypothesis",
+      "conclusion": "在等直径前提下，目标要求两个面积下确界相同。",
+      "definitions": "两个 transfiniteDiameter 的值在 ENNReal 中作相等比较。紧集的容量等价可用于核对见证的相等值。",
+      "dependencies": "原刊第 135 页第 4 题第一问、Lean 的 transfiniteDiameter、两份文献中的紧集容量计算。",
+      "hypotheses": "原刊第 135 页询问 μ 是否由超限直径决定，其纤维形式就是给定同直径的一对根集。紧性及小于一是后续见证条件。",
+      "nonvacuity": "F=G 满足等式。Feng 等的两个不同紧集共同直径为零。Ghosh–Ramachandran 的闭圆盘和闭区间并可取任意共同直径 t∈(0,1)。",
+      "quantifiers": "对每对闭无限 F、G，等直径构成全称蕴含的前提，分别对两集合计算各自的直径。",
+      "scope_and_credit": "首问由 1958 年三位原作者提出。相等前提的不同集合见证分别来自 Aletheia 经 Feng 等报告与 Ghosh–Ramachandran。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个次数的面积不同不足以否证。两篇文献分别提供一个适用于所有正次数的统一正下界和另一个集合的二次上界。若两个集合均无界，任取相距 R 且 R→∞ 的两个根，二次次水平集包含于两根各自半径 2/R 的圆盘之并，两边 μ 均为零。",
+      "clause": "equal-area-infimum-conclusion",
+      "conclusion": "冻结 Lean 陈述准确提出原刊首问的肯定命题。文献的同直径、不同下确界构造证明其否定。本文审核支持题面与来源的对应。",
+      "definitions": "结论两边是 polynomialSublevelInfimum，也就是原刊对所有允许多项式的 |E(f)| 取下确界。直径的每个取值对应一个纤维，结论要求 μ 在每个纤维上常值。",
+      "dependencies": "原刊印刷第 125、135 页。否证见 arXiv:2601.22401v3 第 3.2 节及 arXiv:2604.03036v3 第 1 节式（1）和第 2 节例 2.1。",
+      "hypotheses": "F、G 均闭且无限，且扩展非负的超限直径相等。原刊第 135 页所说的 determined by 正要求这一条件下的相等。",
+      "nonvacuity": "零容量见证给出 μ(F₁)≥π/4 且 μ(F₂)≤2π/(R²−4)<π/4（R>4）。正容量见证给出闭圆盘的 μ≥πr(t)² 与闭区间并的 μ≤2π/j，固定 t 后取足够大的 j 即得严格差异。",
+      "quantifiers": "对满足前提的任意一对 F、G 比较两个跨全部正次数的面积下确界。一对同直径且不同下确界的闭无限集即可否证全称式。",
+      "scope_and_credit": "第一问的否证归 Aletheia 经 Feng 等报告核查，以及 Ghosh 与 Ramachandran 的正容量构造。审核范围止于第 4 题第一问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3fbb2c0824067a91098c8ba766129dc5239570eae08d6a07d34c0cc932c164d0",
+  "repository": "lean4human/L4H-20261215-093451-915A-TransfiniteDiameterDeterminesUnitSublevelAreaInfimum",
+  "reviewer_operation": "site-review-oXIlLZhveq1Kony1GDXQKanQCXODUCLj8Fst3T9X5nc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 135 页图中，第 4 题以 closed infinite point set 与式（1）定义 μ(F)，随后问 Is μ(F) determined by the transfinite diameter of F? 再以 In particular 引出第二问。原刊第 125 页及第 4 节起始段补齐首一根乘积、严格单位阈值与二维面积。第 135 页在定理 6 前明确将根的位置推广到固定闭集。以上段落覆盖两个集合的量词、闭且无限的前提、允许根组和面积下确界。等直径推出等 μ 是决定关系的逐对表达。标准费克特公式与删点计数说明冻结 Lean 的 atTop limsup 在扩展非负实数中符合尾列极限，包含无界点集。两篇固定文献分别提供零容量及每个 0<t<1 的完整见证，其第 3.2 节及第 1、2 节覆盖等直径与不同面积下确界。冻结稿中英的题名、题面、定义、出处和价值说明均与保存的发布请求相同。逐条锚点来自同一冻结稿件和 Target.lean。",
+  "source_digest": "94f62fa251e6ab4b1b5b346f85c71e9af4f03d5e3adefbb795cfd3e14095cd61",
+  "target_id": "proposition"
+}
